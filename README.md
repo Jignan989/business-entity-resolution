@@ -2,9 +2,11 @@
 
 An end-to-end pipeline that matches **1.73 million reference businesses** to **~10 million noisy records** from two other data sources, across **3 countries and 10 writing systems** (Latin + 9 Indic scripts). It chains GPU TF-IDF retrieval, a LightGBM pair model and a fine-tuned multilingual transformer, and runs start to finish on a single laptop GPU.
 
+An individual project, built with the help of AI coding assistants **Claude** (Anthropic) and **Codex** (OpenAI).
+
 | | |
 |---|---|
-| **Test F0.5** | **0.9807** public test score, up from a 0.9636 baseline |
+| **Test-set F0.5** | **0.9807** on the hidden test set, up from a 0.9636 baseline |
 | **Local held-out F0.5** | **0.9888** |
 | **Scale** | 1,732,544 reference businesses · 9,969,589 records · 242.6M candidate pairs scored |
 | **Stack** | Python · PyTorch/CUDA · LightGBM · Hugging Face Transformers · Polars/PyArrow · scikit-learn |
@@ -69,7 +71,7 @@ output/matching_results.tsv  +  output/candidate_pairs.tsv
 
    Local F0.5 went from 0.971 to 0.984.
 
-3. **Locate the train/test shift with controlled experiments.** Local gains were only partly showing up on the test score. Test runs that changed a single country or a single rule at a time pinned down the cause: the test data contains far more sibling decoys than training.
+3. **Locate the train/test shift with controlled experiments.** Local gains only partly carried over to the test set. Test evaluations that changed a single country or a single rule at a time pinned down the cause: the test data contains far more sibling decoys than the training data.
 
 4. **Add a model that reads text differently.** A cross-encoder that reads both raw records side by side catches decoys the tree model was too confident about. Local F0.5 rose from 0.9844 to **0.9888**, and the test score from 0.9725 to **0.9807**.
 
@@ -98,7 +100,7 @@ pip install -r requirements-cuda.txt     # PyTorch CUDA build
 pip install -r requirements.txt
 ```
 
-**2. Data.** The dataset is not included in this repo. Place the files here:
+**2. Data.** The dataset is not included in this repo. Place the files at the paths the scripts expect:
 
 ```
 student_resource/dataset/train/{train_source1,train_source2,train_source3,train_ground_truth}.tsv
@@ -148,8 +150,9 @@ docs/EXPERIMENT_LOG.md     score timeline, what worked, what did not, lessons
 
 - All models are trained locally on the provided data. The pipeline makes no external API calls and uses no external data.
 - Pretrained weights: [`intfloat/multilingual-e5-small`](https://huggingface.co/intfloat/multilingual-e5-small) (MIT licence).
-- Code was written with help from AI coding assistants (Claude and Codex).
 
 ## Author
 
-Built by Jignan · [@Jignan989](https://github.com/Jignan989)
+Built by **Jignan** · [@Jignan989](https://github.com/Jignan989)
+
+An individual project, developed with the help of AI coding assistants Claude (Anthropic) and Codex (OpenAI).
