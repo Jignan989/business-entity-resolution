@@ -152,4 +152,4 @@ docs/EXPERIMENT_LOG.md     score timeline, what worked, what did not, lessons
 
 ## Author
 
-Built by **[Your Name]** · [@Jignan989](https://github.com/Jignan989)
+Built by Jignan · [@Jignan989](https://github.com/Jignan989)
